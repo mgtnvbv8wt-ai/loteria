@@ -236,3 +236,34 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .menu button { background: none; border: 0; text-align: left; padding: 12px 12px; font-size: 1rem; color: var(--green); border-radius: 6px; }
 .menu button:active { background: rgba(130,20,22,.1); }
 .menu button:last-child { border-top: 1px solid #d8cca3; border-radius: 0 0 6px 6px; }
+
+/* ---------- décimo con formato de décimo oficial (diseño propio) ---------- */
+.decimo.dx {
+  --gold-d: #a8832a; --gold-l: #e9cf86;
+  border: 2px solid var(--gold-d); border-radius: 10px;
+  background:
+    repeating-radial-gradient(ellipse at 30% 40%, transparent 0 7px, rgba(168,131,42,.16) 7px 8px),
+    linear-gradient(135deg, #fffdf6, #fbf3dc 60%, #fffaf0);
+  box-shadow: 0 0 0 3px #fffdf6, 0 0 0 4px rgba(168,131,42,.6), 0 8px 18px rgba(0,0,0,.18);
+}
+.dx .dtitle { text-align: center; display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.dx .gold { font-family: var(--serif); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .92rem;
+  background: linear-gradient(180deg, #c9a13a, #8a6a1b 55%, #d4b152); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dx .gold.big { font-size: 1.35rem; }
+.dx .ddate { font-weight: 700; font-size: .85rem; margin-top: 4px; color: #2b2410; }
+.dx .digit { color: #231c08; border-color: var(--gold-d); background: rgba(255,255,255,.85);
+  width: clamp(30px, 9.5vw, 54px); font-size: clamp(1.5rem, 7vw, 2.6rem);
+  box-shadow: inset 0 0 0 2px #fffdf6, inset 0 0 0 3px rgba(168,131,42,.5); }
+.dx .num { gap: 4px; margin: 10px 0 8px; }
+.dx .dbody { padding: 12px 10px 8px 12px; }
+.dx .friends { font-size: .9rem; }
+.dx .dfoot { border-top-color: rgba(168,131,42,.5); }
+.dside { flex: none; width: clamp(84px, 24vw, 120px); padding: 8px 8px 8px 0; display: flex; flex-direction: column; gap: 8px; }
+.sbox { flex: 1; border: 2px solid var(--gold-d, #a8832a); border-radius: 14px; background: rgba(255,255,255,.7); text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 4px;
+  box-shadow: inset 0 0 0 2px #fffdf6, inset 0 0 0 3px rgba(168,131,42,.45); }
+.sbox small { font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: #5a4a1c; }
+.sbox b { font-family: var(--serif); font-size: 1.35rem; color: #231c08; line-height: 1.15; word-break: break-word; }
+.sbox b.sm { font-size: 1rem; }
+.sbox em { font-style: normal; font-size: .62rem; color: #5a4a1c; }
+.sbox.jug b { font-size: 1.2rem; }

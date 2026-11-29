@@ -347,17 +347,14 @@ function decimo(t) {
     people.length > 1 ? h('div', {}, '≈ ' + eur.format(p.total / people.length) + ' por persona') : null);
   else status = h('span', { class: 'status' }, 'Sin premio');
 
-  return h('article', { class: `decimo t-Navidad${won ? ' won' : ''}` },
+  const jugado = t.precio * t.decimos;
+  return h('article', { class: `decimo dx${won ? ' won' : ''}` },
     won ? h('div', { class: 'ribbon' }, '¡PREMIADO!') : null,
-    h('div', { class: 'stub' }, h('span', {}, 'Décimo'), h('b', {}, '×' + t.decimos)),
     h('div', { class: 'dbody' },
-      h('div', { class: 'dhead' }, h('span', { class: 'logo' }, 'Lotería Nacional'), h('span', { class: 'tipo' }, 'Sorteo de Navidad')),
+      h('div', { class: 'dtitle' }, h('span', { class: 'gold' }, 'Lotería Nacional'), h('span', { class: 'gold big' }, 'de Navidad'),
+        h('span', { class: 'ddate' }, fmtDate(t.sorteo).replace(/^[^,]+, /, ''))),
       h('div', { class: 'num', 'aria-label': 'Número ' + t.numero }, [...t.numero].map(d => h('span', { class: 'digit' }, d))),
-      h('div', { class: 'meta' },
-        state.groups.length > 1 && grp(t.groupId) ? h('span', { class: 'gtag' }, '🗂 ' + grp(t.groupId).name) : null,
-        h('span', {}, h('b', {}, 'Fecha '), fmtDate(t.sorteo)),
-        h('span', {}, h('b', {}, 'Precio '), eur.format(t.precio)),
-        h('span', {}, h('b', {}, 'Pagó '), t.pagadoPor || 'sin indicar')),
+      state.groups.length > 1 && grp(t.groupId) ? h('div', { class: 'meta' }, h('span', { class: 'gtag' }, '🗂 ' + grp(t.groupId).name)) : null,
       people.length ? h('div', { class: 'friends' }, 'Con: ' + people.join(', ')) : null,
       t.notas ? h('div', { class: 'notes' }, t.notas) : null,
       h('div', { style: 'text-align:center;margin-top:8px' }, status),
@@ -365,7 +362,12 @@ function decimo(t) {
         h('span', {}, 'Apuntado por ' + t.createdBy + (t.updatedBy !== t.createdBy ? ' · editado por ' + t.updatedBy : '')),
         h('div', { class: 'actions' },
           h('button', { class: 'btn small ghost', onclick: () => ticketDialog(t) }, 'Editar'),
-          h('button', { class: 'btn small danger', onclick: () => confirmDelete(t) }, 'Borrar')))));
+          h('button', { class: 'btn small danger', onclick: () => confirmDelete(t) }, 'Borrar')))),
+    h('div', { class: 'dside' },
+      h('div', { class: 'sbox' }, h('small', {}, 'Décimos'), h('b', {}, '×' + t.decimos)),
+      h('div', { class: 'sbox' }, h('small', {}, 'Pagó'), h('b', { class: 'sm' }, t.pagadoPor || '—')),
+      h('div', { class: 'sbox jug' }, h('small', {}, 'Jugado'), h('b', {}, eur.format(jugado)),
+        t.decimos > 1 ? h('em', {}, `${eur.format(t.precio)} × ${t.decimos}`) : null)));
 }
 
 // ---------- diálogos ----------
